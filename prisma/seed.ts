@@ -1,5 +1,5 @@
 import * as argon2 from 'argon2';
-import { PrismaClient, UserRole, UserStatus } from '../src/generated/prisma/client.js';
+import { PrismaClient, UserRole, UserStatus } from '../dist/generated/prisma/client.js';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 const connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL;
@@ -54,23 +54,6 @@ async function main() {
     console.log(`✅ User promoted to ADMIN: ${existingAdmin.email}`);
   } else {
     console.log(`ℹ️  Admin user already exists: ${existingAdmin.email}`);
-  }
-
-  const defaultCategories = [
-    'Technology',
-    'Design',
-    'Events',
-    'Announcements',
-    'Tutorials',
-  ];
-
-  for (const name of defaultCategories) {
-    const category = await prisma.category.upsert({
-      where: { name },
-      update: {},
-      create: { name },
-    });
-    console.log(`✅ Category ensured: ${category.name}`);
   }
 
   console.log('🌱 Database seeding completed successfully.');

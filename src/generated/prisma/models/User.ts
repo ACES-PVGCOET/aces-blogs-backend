@@ -278,6 +278,8 @@ export type UserWhereInput = {
   blogAuditEvents?: Prisma.BlogAuditLogListRelationFilter
   roleChangesReceived?: Prisma.RoleChangeLogListRelationFilter
   roleChangesMade?: Prisma.RoleChangeLogListRelationFilter
+  writerApplications?: Prisma.WriterApplicationListRelationFilter
+  reviewedWriterApplications?: Prisma.WriterApplicationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -299,6 +301,8 @@ export type UserOrderByWithRelationInput = {
   blogAuditEvents?: Prisma.BlogAuditLogOrderByRelationAggregateInput
   roleChangesReceived?: Prisma.RoleChangeLogOrderByRelationAggregateInput
   roleChangesMade?: Prisma.RoleChangeLogOrderByRelationAggregateInput
+  writerApplications?: Prisma.WriterApplicationOrderByRelationAggregateInput
+  reviewedWriterApplications?: Prisma.WriterApplicationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -323,6 +327,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   blogAuditEvents?: Prisma.BlogAuditLogListRelationFilter
   roleChangesReceived?: Prisma.RoleChangeLogListRelationFilter
   roleChangesMade?: Prisma.RoleChangeLogListRelationFilter
+  writerApplications?: Prisma.WriterApplicationListRelationFilter
+  reviewedWriterApplications?: Prisma.WriterApplicationListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -382,6 +388,8 @@ export type UserCreateInput = {
   blogAuditEvents?: Prisma.BlogAuditLogCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -403,6 +411,8 @@ export type UserUncheckedCreateInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUpdateInput = {
@@ -424,6 +434,8 @@ export type UserUpdateInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -445,6 +457,8 @@ export type UserUncheckedUpdateInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -669,6 +683,36 @@ export type UserUpdateOneRequiredWithoutRoleChangesMadeNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRoleChangesMadeInput, Prisma.UserUpdateWithoutRoleChangesMadeInput>, Prisma.UserUncheckedUpdateWithoutRoleChangesMadeInput>
 }
 
+export type UserCreateNestedOneWithoutWriterApplicationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWriterApplicationsInput, Prisma.UserUncheckedCreateWithoutWriterApplicationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWriterApplicationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedWriterApplicationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedWriterApplicationsInput, Prisma.UserUncheckedCreateWithoutReviewedWriterApplicationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedWriterApplicationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWriterApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWriterApplicationsInput, Prisma.UserUncheckedCreateWithoutWriterApplicationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWriterApplicationsInput
+  upsert?: Prisma.UserUpsertWithoutWriterApplicationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWriterApplicationsInput, Prisma.UserUpdateWithoutWriterApplicationsInput>, Prisma.UserUncheckedUpdateWithoutWriterApplicationsInput>
+}
+
+export type UserUpdateOneWithoutReviewedWriterApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedWriterApplicationsInput, Prisma.UserUncheckedCreateWithoutReviewedWriterApplicationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedWriterApplicationsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedWriterApplicationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedWriterApplicationsInput, Prisma.UserUpdateWithoutReviewedWriterApplicationsInput>, Prisma.UserUncheckedUpdateWithoutReviewedWriterApplicationsInput>
+}
+
 export type UserCreateWithoutAuthoredBlogsInput = {
   id?: string
   name: string
@@ -687,6 +731,8 @@ export type UserCreateWithoutAuthoredBlogsInput = {
   blogAuditEvents?: Prisma.BlogAuditLogCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutAuthoredBlogsInput = {
@@ -707,6 +753,8 @@ export type UserUncheckedCreateWithoutAuthoredBlogsInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutAuthoredBlogsInput = {
@@ -732,6 +780,8 @@ export type UserCreateWithoutReviewedBlogsInput = {
   blogAuditEvents?: Prisma.BlogAuditLogCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewedBlogsInput = {
@@ -752,6 +802,8 @@ export type UserUncheckedCreateWithoutReviewedBlogsInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewedBlogsInput = {
@@ -788,6 +840,8 @@ export type UserUpdateWithoutAuthoredBlogsInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthoredBlogsInput = {
@@ -808,6 +862,8 @@ export type UserUncheckedUpdateWithoutAuthoredBlogsInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUpsertWithoutReviewedBlogsInput = {
@@ -839,6 +895,8 @@ export type UserUpdateWithoutReviewedBlogsInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedBlogsInput = {
@@ -859,6 +917,8 @@ export type UserUncheckedUpdateWithoutReviewedBlogsInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutCreatedBlogContentInput = {
@@ -879,6 +939,8 @@ export type UserCreateWithoutCreatedBlogContentInput = {
   blogAuditEvents?: Prisma.BlogAuditLogCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedBlogContentInput = {
@@ -899,6 +961,8 @@ export type UserUncheckedCreateWithoutCreatedBlogContentInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedBlogContentInput = {
@@ -935,6 +999,8 @@ export type UserUpdateWithoutCreatedBlogContentInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedBlogContentInput = {
@@ -955,6 +1021,8 @@ export type UserUncheckedUpdateWithoutCreatedBlogContentInput = {
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutBlogAuditEventsInput = {
@@ -975,6 +1043,8 @@ export type UserCreateWithoutBlogAuditEventsInput = {
   createdBlogContent?: Prisma.BlogContentCreateNestedManyWithoutCreatedByInput
   roleChangesReceived?: Prisma.RoleChangeLogCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutBlogAuditEventsInput = {
@@ -995,6 +1065,8 @@ export type UserUncheckedCreateWithoutBlogAuditEventsInput = {
   createdBlogContent?: Prisma.BlogContentUncheckedCreateNestedManyWithoutCreatedByInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutTargetUserInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutBlogAuditEventsInput = {
@@ -1031,6 +1103,8 @@ export type UserUpdateWithoutBlogAuditEventsInput = {
   createdBlogContent?: Prisma.BlogContentUpdateManyWithoutCreatedByNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBlogAuditEventsInput = {
@@ -1051,6 +1125,8 @@ export type UserUncheckedUpdateWithoutBlogAuditEventsInput = {
   createdBlogContent?: Prisma.BlogContentUncheckedUpdateManyWithoutCreatedByNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutTargetUserNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutRoleChangesReceivedInput = {
@@ -1071,6 +1147,8 @@ export type UserCreateWithoutRoleChangesReceivedInput = {
   createdBlogContent?: Prisma.BlogContentCreateNestedManyWithoutCreatedByInput
   blogAuditEvents?: Prisma.BlogAuditLogCreateNestedManyWithoutActorInput
   roleChangesMade?: Prisma.RoleChangeLogCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutRoleChangesReceivedInput = {
@@ -1091,6 +1169,8 @@ export type UserUncheckedCreateWithoutRoleChangesReceivedInput = {
   createdBlogContent?: Prisma.BlogContentUncheckedCreateNestedManyWithoutCreatedByInput
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedCreateNestedManyWithoutActorInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutRoleChangesReceivedInput = {
@@ -1116,6 +1196,8 @@ export type UserCreateWithoutRoleChangesMadeInput = {
   createdBlogContent?: Prisma.BlogContentCreateNestedManyWithoutCreatedByInput
   blogAuditEvents?: Prisma.BlogAuditLogCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogCreateNestedManyWithoutTargetUserInput
+  writerApplications?: Prisma.WriterApplicationCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutRoleChangesMadeInput = {
@@ -1136,6 +1218,8 @@ export type UserUncheckedCreateWithoutRoleChangesMadeInput = {
   createdBlogContent?: Prisma.BlogContentUncheckedCreateNestedManyWithoutCreatedByInput
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedCreateNestedManyWithoutActorInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutTargetUserInput
+  writerApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutUserInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutRoleChangesMadeInput = {
@@ -1172,6 +1256,8 @@ export type UserUpdateWithoutRoleChangesReceivedInput = {
   createdBlogContent?: Prisma.BlogContentUpdateManyWithoutCreatedByNestedInput
   blogAuditEvents?: Prisma.BlogAuditLogUpdateManyWithoutActorNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleChangesReceivedInput = {
@@ -1192,6 +1278,8 @@ export type UserUncheckedUpdateWithoutRoleChangesReceivedInput = {
   createdBlogContent?: Prisma.BlogContentUncheckedUpdateManyWithoutCreatedByNestedInput
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedUpdateManyWithoutActorNestedInput
   roleChangesMade?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUpsertWithoutRoleChangesMadeInput = {
@@ -1223,6 +1311,8 @@ export type UserUpdateWithoutRoleChangesMadeInput = {
   createdBlogContent?: Prisma.BlogContentUpdateManyWithoutCreatedByNestedInput
   blogAuditEvents?: Prisma.BlogAuditLogUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUpdateManyWithoutTargetUserNestedInput
+  writerApplications?: Prisma.WriterApplicationUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleChangesMadeInput = {
@@ -1243,6 +1333,216 @@ export type UserUncheckedUpdateWithoutRoleChangesMadeInput = {
   createdBlogContent?: Prisma.BlogContentUncheckedUpdateManyWithoutCreatedByNestedInput
   blogAuditEvents?: Prisma.BlogAuditLogUncheckedUpdateManyWithoutActorNestedInput
   roleChangesReceived?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutTargetUserNestedInput
+  writerApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutUserNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutWriterApplicationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  profileImg?: string | null
+  linkedIn?: string | null
+  bio?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredBlogs?: Prisma.BlogCreateNestedManyWithoutAuthorInput
+  reviewedBlogs?: Prisma.BlogCreateNestedManyWithoutReviewerInput
+  createdBlogContent?: Prisma.BlogContentCreateNestedManyWithoutCreatedByInput
+  blogAuditEvents?: Prisma.BlogAuditLogCreateNestedManyWithoutActorInput
+  roleChangesReceived?: Prisma.RoleChangeLogCreateNestedManyWithoutTargetUserInput
+  roleChangesMade?: Prisma.RoleChangeLogCreateNestedManyWithoutActorInput
+  reviewedWriterApplications?: Prisma.WriterApplicationCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutWriterApplicationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  profileImg?: string | null
+  linkedIn?: string | null
+  bio?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredBlogs?: Prisma.BlogUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedBlogs?: Prisma.BlogUncheckedCreateNestedManyWithoutReviewerInput
+  createdBlogContent?: Prisma.BlogContentUncheckedCreateNestedManyWithoutCreatedByInput
+  blogAuditEvents?: Prisma.BlogAuditLogUncheckedCreateNestedManyWithoutActorInput
+  roleChangesReceived?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutTargetUserInput
+  roleChangesMade?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutActorInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutWriterApplicationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWriterApplicationsInput, Prisma.UserUncheckedCreateWithoutWriterApplicationsInput>
+}
+
+export type UserCreateWithoutReviewedWriterApplicationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  profileImg?: string | null
+  linkedIn?: string | null
+  bio?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredBlogs?: Prisma.BlogCreateNestedManyWithoutAuthorInput
+  reviewedBlogs?: Prisma.BlogCreateNestedManyWithoutReviewerInput
+  createdBlogContent?: Prisma.BlogContentCreateNestedManyWithoutCreatedByInput
+  blogAuditEvents?: Prisma.BlogAuditLogCreateNestedManyWithoutActorInput
+  roleChangesReceived?: Prisma.RoleChangeLogCreateNestedManyWithoutTargetUserInput
+  roleChangesMade?: Prisma.RoleChangeLogCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewedWriterApplicationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  profileImg?: string | null
+  linkedIn?: string | null
+  bio?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  sessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredBlogs?: Prisma.BlogUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedBlogs?: Prisma.BlogUncheckedCreateNestedManyWithoutReviewerInput
+  createdBlogContent?: Prisma.BlogContentUncheckedCreateNestedManyWithoutCreatedByInput
+  blogAuditEvents?: Prisma.BlogAuditLogUncheckedCreateNestedManyWithoutActorInput
+  roleChangesReceived?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutTargetUserInput
+  roleChangesMade?: Prisma.RoleChangeLogUncheckedCreateNestedManyWithoutActorInput
+  writerApplications?: Prisma.WriterApplicationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewedWriterApplicationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedWriterApplicationsInput, Prisma.UserUncheckedCreateWithoutReviewedWriterApplicationsInput>
+}
+
+export type UserUpsertWithoutWriterApplicationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWriterApplicationsInput, Prisma.UserUncheckedUpdateWithoutWriterApplicationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWriterApplicationsInput, Prisma.UserUncheckedCreateWithoutWriterApplicationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWriterApplicationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWriterApplicationsInput, Prisma.UserUncheckedUpdateWithoutWriterApplicationsInput>
+}
+
+export type UserUpdateWithoutWriterApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredBlogs?: Prisma.BlogUpdateManyWithoutAuthorNestedInput
+  reviewedBlogs?: Prisma.BlogUpdateManyWithoutReviewerNestedInput
+  createdBlogContent?: Prisma.BlogContentUpdateManyWithoutCreatedByNestedInput
+  blogAuditEvents?: Prisma.BlogAuditLogUpdateManyWithoutActorNestedInput
+  roleChangesReceived?: Prisma.RoleChangeLogUpdateManyWithoutTargetUserNestedInput
+  roleChangesMade?: Prisma.RoleChangeLogUpdateManyWithoutActorNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWriterApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredBlogs?: Prisma.BlogUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedBlogs?: Prisma.BlogUncheckedUpdateManyWithoutReviewerNestedInput
+  createdBlogContent?: Prisma.BlogContentUncheckedUpdateManyWithoutCreatedByNestedInput
+  blogAuditEvents?: Prisma.BlogAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  roleChangesReceived?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutTargetUserNestedInput
+  roleChangesMade?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutActorNestedInput
+  reviewedWriterApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUpsertWithoutReviewedWriterApplicationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedWriterApplicationsInput, Prisma.UserUncheckedUpdateWithoutReviewedWriterApplicationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedWriterApplicationsInput, Prisma.UserUncheckedCreateWithoutReviewedWriterApplicationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedWriterApplicationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedWriterApplicationsInput, Prisma.UserUncheckedUpdateWithoutReviewedWriterApplicationsInput>
+}
+
+export type UserUpdateWithoutReviewedWriterApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredBlogs?: Prisma.BlogUpdateManyWithoutAuthorNestedInput
+  reviewedBlogs?: Prisma.BlogUpdateManyWithoutReviewerNestedInput
+  createdBlogContent?: Prisma.BlogContentUpdateManyWithoutCreatedByNestedInput
+  blogAuditEvents?: Prisma.BlogAuditLogUpdateManyWithoutActorNestedInput
+  roleChangesReceived?: Prisma.RoleChangeLogUpdateManyWithoutTargetUserNestedInput
+  roleChangesMade?: Prisma.RoleChangeLogUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedWriterApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  profileImg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedIn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredBlogs?: Prisma.BlogUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedBlogs?: Prisma.BlogUncheckedUpdateManyWithoutReviewerNestedInput
+  createdBlogContent?: Prisma.BlogContentUncheckedUpdateManyWithoutCreatedByNestedInput
+  blogAuditEvents?: Prisma.BlogAuditLogUncheckedUpdateManyWithoutActorNestedInput
+  roleChangesReceived?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutTargetUserNestedInput
+  roleChangesMade?: Prisma.RoleChangeLogUncheckedUpdateManyWithoutActorNestedInput
+  writerApplications?: Prisma.WriterApplicationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1257,6 +1557,8 @@ export type UserCountOutputType = {
   blogAuditEvents: number
   roleChangesReceived: number
   roleChangesMade: number
+  writerApplications: number
+  reviewedWriterApplications: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1266,6 +1568,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   blogAuditEvents?: boolean | UserCountOutputTypeCountBlogAuditEventsArgs
   roleChangesReceived?: boolean | UserCountOutputTypeCountRoleChangesReceivedArgs
   roleChangesMade?: boolean | UserCountOutputTypeCountRoleChangesMadeArgs
+  writerApplications?: boolean | UserCountOutputTypeCountWriterApplicationsArgs
+  reviewedWriterApplications?: boolean | UserCountOutputTypeCountReviewedWriterApplicationsArgs
 }
 
 /**
@@ -1320,6 +1624,20 @@ export type UserCountOutputTypeCountRoleChangesMadeArgs<ExtArgs extends runtime.
   where?: Prisma.RoleChangeLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWriterApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WriterApplicationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedWriterApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WriterApplicationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1340,6 +1658,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   blogAuditEvents?: boolean | Prisma.User$blogAuditEventsArgs<ExtArgs>
   roleChangesReceived?: boolean | Prisma.User$roleChangesReceivedArgs<ExtArgs>
   roleChangesMade?: boolean | Prisma.User$roleChangesMadeArgs<ExtArgs>
+  writerApplications?: boolean | Prisma.User$writerApplicationsArgs<ExtArgs>
+  reviewedWriterApplications?: boolean | Prisma.User$reviewedWriterApplicationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1396,6 +1716,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   blogAuditEvents?: boolean | Prisma.User$blogAuditEventsArgs<ExtArgs>
   roleChangesReceived?: boolean | Prisma.User$roleChangesReceivedArgs<ExtArgs>
   roleChangesMade?: boolean | Prisma.User$roleChangesMadeArgs<ExtArgs>
+  writerApplications?: boolean | Prisma.User$writerApplicationsArgs<ExtArgs>
+  reviewedWriterApplications?: boolean | Prisma.User$reviewedWriterApplicationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1410,6 +1732,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     blogAuditEvents: Prisma.$BlogAuditLogPayload<ExtArgs>[]
     roleChangesReceived: Prisma.$RoleChangeLogPayload<ExtArgs>[]
     roleChangesMade: Prisma.$RoleChangeLogPayload<ExtArgs>[]
+    writerApplications: Prisma.$WriterApplicationPayload<ExtArgs>[]
+    reviewedWriterApplications: Prisma.$WriterApplicationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1824,6 +2148,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   blogAuditEvents<T extends Prisma.User$blogAuditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$blogAuditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlogAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   roleChangesReceived<T extends Prisma.User$roleChangesReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$roleChangesReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoleChangeLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   roleChangesMade<T extends Prisma.User$roleChangesMadeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$roleChangesMadeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoleChangeLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  writerApplications<T extends Prisma.User$writerApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$writerApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WriterApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedWriterApplications<T extends Prisma.User$reviewedWriterApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedWriterApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WriterApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2399,6 +2725,54 @@ export type User$roleChangesMadeArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.RoleChangeLogScalarFieldEnum | Prisma.RoleChangeLogScalarFieldEnum[]
+}
+
+/**
+ * User.writerApplications
+ */
+export type User$writerApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WriterApplication
+   */
+  select?: Prisma.WriterApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WriterApplication
+   */
+  omit?: Prisma.WriterApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WriterApplicationInclude<ExtArgs> | null
+  where?: Prisma.WriterApplicationWhereInput
+  orderBy?: Prisma.WriterApplicationOrderByWithRelationInput | Prisma.WriterApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.WriterApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WriterApplicationScalarFieldEnum | Prisma.WriterApplicationScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedWriterApplications
+ */
+export type User$reviewedWriterApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WriterApplication
+   */
+  select?: Prisma.WriterApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WriterApplication
+   */
+  omit?: Prisma.WriterApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WriterApplicationInclude<ExtArgs> | null
+  where?: Prisma.WriterApplicationWhereInput
+  orderBy?: Prisma.WriterApplicationOrderByWithRelationInput | Prisma.WriterApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.WriterApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WriterApplicationScalarFieldEnum | Prisma.WriterApplicationScalarFieldEnum[]
 }
 
 /**

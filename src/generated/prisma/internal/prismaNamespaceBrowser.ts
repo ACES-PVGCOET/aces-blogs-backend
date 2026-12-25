@@ -56,7 +56,8 @@ export const ModelName = {
   BlogContent: 'BlogContent',
   BlogAuditLog: 'BlogAuditLog',
   RoleChangeLog: 'RoleChangeLog',
-  Category: 'Category'
+  Category: 'Category',
+  WriterApplication: 'WriterApplication'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -159,6 +160,23 @@ export const CategoryScalarFieldEnum = {
 } as const
 
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
+export const WriterApplicationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  motivation: 'motivation',
+  topics: 'topics',
+  sampleUrl: 'sampleUrl',
+  status: 'status',
+  adminNote: 'adminNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WriterApplicationScalarFieldEnum = (typeof WriterApplicationScalarFieldEnum)[keyof typeof WriterApplicationScalarFieldEnum]
 
 
 export const SortOrder = {

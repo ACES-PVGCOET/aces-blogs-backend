@@ -15,6 +15,6 @@ export type CreateUserInput = {
 export type UpdateProfileInput = {
   name?: string;
   bio?: string;
-  profileImg?: string;
-  linkedIn?: string;
+  profileImg?: string | null;
+  linkedIn?: string | null;
 };

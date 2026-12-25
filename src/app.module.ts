@@ -9,6 +9,7 @@ import { ReviewerModule } from './reviewer/reviewer.module.js';
 import { AdminModule } from './admin/admin.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
 import { UploadsModule } from './uploads/uploads.module.js';
+import { WriterApplicationsModule } from './writer-applications/writer-applications.module.js';
 
 import { AppController } from './app.controller.js';
 import { HealthController } from './health.controller.js';
@@ -27,6 +28,7 @@ import { AppService } from './app.service.js';
     AdminModule,
     CategoriesModule,
     UploadsModule,
+    WriterApplicationsModule,
   ],
   controllers: [AppController, HealthController],
   providers: [AppService],

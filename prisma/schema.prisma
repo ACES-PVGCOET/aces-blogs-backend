@@ -32,6 +32,12 @@ enum BlogStatus {
   DELETED
 }
 
+enum WriterApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model User {
   id           String @id @default(uuid()) @db.Uuid
   name         String
@@ -55,6 +61,8 @@ model User {
   blogAuditEvents     BlogAuditLog[]  @relation("BlogAuditActor")
   roleChangesReceived RoleChangeLog[] @relation("RoleChangeTarget")
   roleChangesMade     RoleChangeLog[] @relation("RoleChangeActor")
+  writerApplications         WriterApplication[] @relation("WriterApplicationApplicant")
+  reviewedWriterApplications WriterApplication[] @relation("WriterApplicationReviewer")
 }
 
 model Blog {
@@ -147,4 +155,25 @@ model Category {
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("categories")
+}
+
+model WriterApplication {
+  id           String                  @id @default(uuid()) @db.Uuid
+  userId       String                  @map("user_id") @db.Uuid
+  motivation   String                  @db.Text
+  topics       String                  @db.VarChar(300)
+  sampleUrl    String?                 @map("sample_url") @db.VarChar(500)
+  status       WriterApplicationStatus @default(PENDING)
+  adminNote    String?                 @map("admin_note") @db.Text
+  reviewedById String?                 @map("reviewed_by_id") @db.Uuid
+  reviewedAt   DateTime?               @map("reviewed_at")
+  createdAt    DateTime                @default(now()) @map("created_at")
+  updatedAt    DateTime                @updatedAt @map("updated_at")
+
+  user       User  @relation("WriterApplicationApplicant", fields: [userId], references: [id], onDelete: Restrict)
+  reviewedBy User? @relation("WriterApplicationReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+
+  @@index([userId, status])
+  @@index([status, createdAt])
+  @@map("writer_applications")
 }

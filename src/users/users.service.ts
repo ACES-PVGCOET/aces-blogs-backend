@@ -188,6 +188,56 @@ export class UsersService {
     }
   }
 
+  // 3b. SELF-REGISTRATION (PUBLIC SIGN UP)
+  async registerUser(input: {
+    name: string;
+    email: string;
+    password: string;
+  }) {
+    const email = normalizeEmail(input.email);
+    const name = input.name.trim();
+
+    if (name.length < 2 || name.length > 100) {
+      throw new BadRequestException('Invalid name');
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new BadRequestException('Invalid email');
+    }
+
+    if (input.password.length < 8 || input.password.length > 128) {
+      throw new BadRequestException(
+        'Password must contain 8 to 128 characters',
+      );
+    }
+
+    const passwordHash = await argon2.hash(input.password, {
+      type: argon2.argon2id,
+    });
+
+    try {
+      return await this.prisma.user.create({
+        data: {
+          name,
+          email,
+          passwordHash,
+          role: UserRole.READER,
+          status: UserStatus.ACTIVE,
+        },
+        select: safeUserSelect,
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Email already registered');
+      }
+
+      throw error;
+    }
+  }
+
   // 4. GET ALL USERS (ADMIN ONLY)
   async getAllUsers(
     actorId: string,
