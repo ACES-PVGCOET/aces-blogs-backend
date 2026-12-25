@@ -345,6 +345,23 @@ export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonFilter<$PrismaModel>
 }
 
+export type EnumWriterApplicationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.WriterApplicationStatus | Prisma.EnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WriterApplicationStatus[] | Prisma.ListEnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WriterApplicationStatus[] | Prisma.ListEnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWriterApplicationStatusFilter<$PrismaModel> | $Enums.WriterApplicationStatus
+}
+
+export type EnumWriterApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WriterApplicationStatus | Prisma.EnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WriterApplicationStatus[] | Prisma.ListEnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WriterApplicationStatus[] | Prisma.ListEnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWriterApplicationStatusWithAggregatesFilter<$PrismaModel> | $Enums.WriterApplicationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWriterApplicationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWriterApplicationStatusFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -656,6 +673,23 @@ export type NestedJsonFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumWriterApplicationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.WriterApplicationStatus | Prisma.EnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WriterApplicationStatus[] | Prisma.ListEnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WriterApplicationStatus[] | Prisma.ListEnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWriterApplicationStatusFilter<$PrismaModel> | $Enums.WriterApplicationStatus
+}
+
+export type NestedEnumWriterApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.WriterApplicationStatus | Prisma.EnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.WriterApplicationStatus[] | Prisma.ListEnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.WriterApplicationStatus[] | Prisma.ListEnumWriterApplicationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumWriterApplicationStatusWithAggregatesFilter<$PrismaModel> | $Enums.WriterApplicationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumWriterApplicationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumWriterApplicationStatusFilter<$PrismaModel>
 }
 
 

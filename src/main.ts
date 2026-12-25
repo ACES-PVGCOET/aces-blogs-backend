@@ -56,8 +56,8 @@ async function bootstrap() {
   const port = configService.get<number>('PORT', 4000);
   await app.listen(port);
 
-  console.log(`🚀 ACES Blog Backend is running on port ${port}`);
-  console.log(`📚 Swagger documentation available at http://localhost:${port}/api/docs`);
+  console.log(`ACES Blog Backend is running on port ${port}`);
+  console.log(`Swagger documentation available at http://localhost:${port}/api/docs`);
 }
 
 await bootstrap();

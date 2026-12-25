@@ -13,9 +13,10 @@ type Tx = Prisma.TransactionClient;
 
 const SLUG_ATTEMPTS = 5;
 
-/** Statuses an admin may publish from. PUBLISHED (already live), UNDER_REVIEW (reviewer's turn) and DELETED are not. */
+/** Statuses an admin may publish from. */
 const PUBLISHABLE: readonly BlogStatus[] = [
   BlogStatus.DRAFT,
+  BlogStatus.UNDER_REVIEW,
   BlogStatus.REVISION_DRAFT,
   BlogStatus.REJECT,
   BlogStatus.ARCHIVED,
@@ -192,12 +193,11 @@ export class AdminBlogsService {
     });
   }
 
-  /** Publishes the latest revision. TODO: call CategoriesService.findOrCreate(category) once blog-cat-api is merged. */
+  /** Publishes the latest revision. */
   async publish(adminId: string, id: string) {
     return this.prisma.$transaction(async (tx: Tx) => {
       const blog = await this.findOrFail(tx, id);
       if (blog.status === BlogStatus.PUBLISHED) throw new ConflictException('Blog is already published.');
-      if (blog.status === BlogStatus.UNDER_REVIEW) throw new ConflictException('Blog is under review.');
       if (!PUBLISHABLE.includes(blog.status)) throw new ConflictException(`A ${blog.status} blog cannot be published.`);
 
       const row = await tx.blogContent.findFirst({ where: { blogId: id, version: blog.latestRevisionVersion } });

@@ -2,6 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   ArrayMaxSize,
   IsArray,
+  IsBoolean,
   IsNotEmpty,
   IsObject,
   IsOptional,
@@ -32,11 +33,11 @@ export class CreateBlogDto {
 
   @ApiPropertyOptional({
     example: 'A deep dive into high-performance backend patterns with NestJS and PostgreSQL.',
-    description: 'Brief blog excerpt (max 1000 chars)',
+    description: 'Brief blog excerpt (max 500 chars)',
   })
   @IsOptional()
   @IsString()
-  @MaxLength(1000)
+  @MaxLength(500)
   excerpt?: string;
 
   @ApiPropertyOptional({
@@ -65,4 +66,12 @@ export class CreateBlogDto {
   })
   @IsObject()
   content!: Record<string, unknown>;
+
+  @ApiPropertyOptional({
+    example: false,
+    description: 'Whether to submit the blog directly for editorial review upon creation',
+  })
+  @IsOptional()
+  @IsBoolean()
+  submitForReview?: boolean;
 }

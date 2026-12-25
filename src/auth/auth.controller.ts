@@ -18,6 +18,7 @@ import {
 import type { Response } from 'express';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
+import { SignupDto } from './dto/signup.dto.js';
 import {
   type AuthenticatedUser,
   CurrentUser,
@@ -57,6 +58,32 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
   ) {
     const result = await this.authService.login(dto.email, dto.password);
+    res.cookie(COOKIE_NAME, result.accessToken, getCookieOptions());
+    return {
+      accessToken: result.accessToken,
+      user: result.user,
+    };
+  }
+
+  @Post('signup')
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({
+    summary: 'Register a new user account',
+    description:
+      'Creates a new READER account, issues JWT accessToken in response body, and sets aces_session HttpOnly cookie.',
+  })
+  @ApiResponse({ status: 201, description: 'Account created successfully' })
+  @ApiResponse({ status: 400, description: 'Validation error' })
+  @ApiResponse({ status: 409, description: 'Email already registered' })
+  async signup(
+    @Body() dto: SignupDto,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const result = await this.authService.signup(
+      dto.name,
+      dto.email,
+      dto.password,
+    );
     res.cookie(COOKIE_NAME, result.accessToken, getCookieOptions());
     return {
       accessToken: result.accessToken,

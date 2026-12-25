@@ -47,3 +47,8 @@ export type RoleChangeLog = Prisma.RoleChangeLogModel
  * 
  */
 export type Category = Prisma.CategoryModel
+/**
+ * Model WriterApplication
+ * 
+ */
+export type WriterApplication = Prisma.WriterApplicationModel

@@ -20,6 +20,7 @@ const ALLOWED_MARKS = new Set([
   'strike',
   'code',
   'link',
+  'highlight',
 ]);
 
 const MAX_BYTES = 1_000_000;
@@ -84,8 +85,8 @@ export function validateTiptapDocument(input: unknown): JsonObject {
       const attrs = isObject(value.attrs) ? value.attrs : {};
       const level = attrs.level ?? 2;
 
-      if (level !== 2 && level !== 3) {
-        throw new Error('Only heading levels 2 and 3 are allowed');
+      if (level !== 1 && level !== 2 && level !== 3) {
+        throw new Error('Only heading levels 1, 2 and 3 are allowed');
       }
     }
 

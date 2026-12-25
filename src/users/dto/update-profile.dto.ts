@@ -15,15 +15,15 @@ export class UpdateProfileDto {
   @MaxLength(100)
   name?: string;
 
-  @ApiPropertyOptional({ example: 'https://res.cloudinary.com/test-cloud/image/upload/v1/avatar.png', description: 'Profile avatar URL' })
+  @ApiPropertyOptional({ example: 'https://res.cloudinary.com/test-cloud/image/upload/v1/avatar.png', description: 'Profile avatar URL (or null to clear)', nullable: true })
   @IsOptional()
   @IsUrl({ require_protocol: true })
-  profileImg?: string;
+  profileImg?: string | null;
 
-  @ApiPropertyOptional({ example: 'https://linkedin.com/in/ashasharma', description: 'LinkedIn profile URL' })
+  @ApiPropertyOptional({ example: 'https://linkedin.com/in/ashasharma', description: 'LinkedIn profile URL (or null to clear)', nullable: true })
   @IsOptional()
   @IsUrl({ require_protocol: true })
-  linkedIn?: string;
+  linkedIn?: string | null;
 
   @ApiPropertyOptional({ example: 'Senior Backend Engineer & Cloud Architect', description: 'Personal biography' })
   @IsOptional()

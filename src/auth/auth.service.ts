@@ -58,6 +58,27 @@ export class AuthService {
     };
   }
 
+  // Register a new reader account and create a session token.
+  async signup(name: string, email: string, password: string) {
+    const profile = await this.users.registerUser({
+      name,
+      email,
+      password,
+    });
+
+    const session = await this.users.findSessionIdentityById(profile.id);
+
+    const accessToken = await this.jwt.signAsync({
+      sub: profile.id,
+      sv: session?.sessionVersion ?? 0,
+    });
+
+    return {
+      accessToken,
+      user: profile,
+    };
+  }
+
   // Revoke existing tokens by increasing the version.
   async logoutAll(userId: string) {
     await this.users.invalidateSessions(userId);

@@ -39,3 +39,12 @@ export const BlogStatus = {
 } as const
 
 export type BlogStatus = (typeof BlogStatus)[keyof typeof BlogStatus]
+
+
+export const WriterApplicationStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type WriterApplicationStatus = (typeof WriterApplicationStatus)[keyof typeof WriterApplicationStatus]

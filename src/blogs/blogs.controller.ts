@@ -30,6 +30,7 @@ import {
 import { BlogsService } from './blogs.service.js';
 import { CreateBlogDto } from './dto/create-blog.dto.js';
 import { SaveBlogContentDto } from './dto/save-blog-draft.dto.js';
+import { UpdateBlogMetaDto } from './dto/update-blog-meta.dto.js';
 import { BlogQueryDto } from './dto/list-my-blogs-query.dto.js';
 
 @ApiTags('Blogs (Author)')
@@ -85,6 +86,22 @@ export class BlogsController {
     return this.blogsService.getEditableBlog(user.id, id);
   }
 
+  @Patch(':id')
+  @ApiOperation({
+    summary: 'Update draft blog metadata',
+    description: 'Updates title, excerpt, thumbnail, category, and tags for unpublished editable blogs.',
+  })
+  @ApiParam({ name: 'id', description: 'Blog UUID' })
+  @ApiResponse({ status: 200, description: 'Blog metadata updated' })
+  @ApiResponse({ status: 409, description: 'Conflict - blog cannot be edited in current status' })
+  updateMeta(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() dto: UpdateBlogMetaDto,
+  ) {
+    return this.blogsService.updateBlogMeta(user.id, id, dto);
+  }
+
   @Patch(':id/content')
   @ApiOperation({
     summary: 'Save draft revision content',
@@ -99,6 +116,22 @@ export class BlogsController {
     @Body() dto: SaveBlogContentDto,
   ) {
     return this.blogsService.saveContent(user.id, id, dto);
+  }
+
+  @Post(':id/submit')
+  @ApiOperation({
+    summary: 'Submit blog draft for editorial review',
+    description: 'Transitions blog status from DRAFT or REVISION_DRAFT to UNDER_REVIEW.',
+  })
+  @ApiParam({ name: 'id', description: 'Blog UUID' })
+  @ApiResponse({ status: 200, description: 'Blog submitted for review' })
+  @ApiResponse({ status: 404, description: 'Blog not found' })
+  @ApiResponse({ status: 409, description: 'Conflict - invalid status transition' })
+  submit(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.blogsService.submitBlogForReview(user.id, id);
   }
 
   @Post(':id/archive')

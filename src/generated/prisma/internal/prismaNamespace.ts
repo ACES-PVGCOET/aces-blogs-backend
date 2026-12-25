@@ -402,7 +402,8 @@ export const ModelName = {
   BlogContent: 'BlogContent',
   BlogAuditLog: 'BlogAuditLog',
   RoleChangeLog: 'RoleChangeLog',
-  Category: 'Category'
+  Category: 'Category',
+  WriterApplication: 'WriterApplication'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "blog" | "blogContent" | "blogAuditLog" | "roleChangeLog" | "category"
+    modelProps: "user" | "blog" | "blogContent" | "blogAuditLog" | "roleChangeLog" | "category" | "writerApplication"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -866,6 +867,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    WriterApplication: {
+      payload: Prisma.$WriterApplicationPayload<ExtArgs>
+      fields: Prisma.WriterApplicationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WriterApplicationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WriterApplicationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload>
+        }
+        findFirst: {
+          args: Prisma.WriterApplicationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WriterApplicationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload>
+        }
+        findMany: {
+          args: Prisma.WriterApplicationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload>[]
+        }
+        create: {
+          args: Prisma.WriterApplicationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload>
+        }
+        createMany: {
+          args: Prisma.WriterApplicationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WriterApplicationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload>[]
+        }
+        delete: {
+          args: Prisma.WriterApplicationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload>
+        }
+        update: {
+          args: Prisma.WriterApplicationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload>
+        }
+        deleteMany: {
+          args: Prisma.WriterApplicationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WriterApplicationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WriterApplicationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload>[]
+        }
+        upsert: {
+          args: Prisma.WriterApplicationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WriterApplicationPayload>
+        }
+        aggregate: {
+          args: Prisma.WriterApplicationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWriterApplication>
+        }
+        groupBy: {
+          args: Prisma.WriterApplicationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WriterApplicationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WriterApplicationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WriterApplicationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -989,6 +1064,23 @@ export const CategoryScalarFieldEnum = {
 } as const
 
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
+export const WriterApplicationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  motivation: 'motivation',
+  topics: 'topics',
+  sampleUrl: 'sampleUrl',
+  status: 'status',
+  adminNote: 'adminNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WriterApplicationScalarFieldEnum = (typeof WriterApplicationScalarFieldEnum)[keyof typeof WriterApplicationScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1132,6 +1224,20 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'WriterApplicationStatus'
+ */
+export type EnumWriterApplicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WriterApplicationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'WriterApplicationStatus[]'
+ */
+export type ListEnumWriterApplicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WriterApplicationStatus[]'>
     
 
 
@@ -1305,6 +1411,7 @@ export type GlobalOmitConfig = {
   blogAuditLog?: Prisma.BlogAuditLogOmit
   roleChangeLog?: Prisma.RoleChangeLogOmit
   category?: Prisma.CategoryOmit
+  writerApplication?: Prisma.WriterApplicationOmit
 }
 
 /* Types for Logging */
